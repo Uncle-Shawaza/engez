@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Engez | API services platform</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
     /* ============================================================
        01. DESIGN SYSTEM — MOODS
@@ -14,12 +14,10 @@
       --cream-rgb:244,239,230;
       --bg-rgb:7,7,10;
       --panel-rgb:12,12,16;
-
       --gold:#d4b483;
       --gold-2:#f0d9ae;
       --gold-deep:#a8895a;
       --on-gold:#0a0a0c;
-
       --bg:#07070a;
       --bg-2:#0a0a0e;
       --bg-alt:#08080b;
@@ -27,118 +25,22 @@
       --surface:#111116;
       --surface-2:#15151b;
       --surface-3:#0d0d11;
-
       --cream:#f4efe6;
       --text-soft:#c9c3b8;
       --muted:#9a948a;
       --muted-2:#777168;
       --green:#7ee0a1;
-
       --line:rgba(var(--gold-rgb),.16);
       --line-strong:rgba(var(--gold-rgb),.32);
       --grain-opacity:.045;
-
       --shadow-card:0 40px 80px -44px rgba(0,0,0,.95);
       --shadow-panel:0 60px 120px -50px rgba(0,0,0,.95);
-
-      --font-display:'Cormorant Garamond', Georgia, serif;
+      --font-display:'Playfair Display', Georgia, serif;
       --font-body:'DM Sans', system-ui, -apple-system, sans-serif;
+      --font-brand:'Space Grotesk', 'DM Sans', sans-serif;
       --ease:cubic-bezier(.16,1,.3,1);
       --radius:22px;
     }
-
-    html[data-mood="emerald"]{
-      --gold-rgb:126,220,161;
-      --cream-rgb:236,245,240;
-      --bg-rgb:5,8,10;
-      --panel-rgb:10,14,16;
-      --gold:#7ee0a1;
-      --gold-2:#b8f0cd;
-      --gold-deep:#4f9b73;
-      --on-gold:#04120a;
-      --bg:#05080a;
-      --bg-2:#070c0e;
-      --bg-alt:#060a0c;
-      --bg-deep:#040607;
-      --surface:#0b1113;
-      --surface-2:#0f1618;
-      --surface-3:#081012;
-      --cream:#eef5f0;
-      --text-soft:#b9c9bf;
-      --muted:#8a9a90;
-      --muted-2:#6b7a71;
-      --green:#a7f3c6;
-    }
-
-    html[data-mood="crimson"]{
-      --gold-rgb:224,122,122;
-      --cream-rgb:246,234,234;
-      --bg-rgb:10,6,7;
-      --panel-rgb:16,11,12;
-      --gold:#e08383;
-      --gold-2:#f5b3b3;
-      --gold-deep:#a85454;
-      --on-gold:#120404;
-      --bg:#0a0607;
-      --bg-2:#0d0809;
-      --bg-alt:#090506;
-      --bg-deep:#070404;
-      --surface:#140d0e;
-      --surface-2:#1a1112;
-      --surface-3:#110a0b;
-      --cream:#f4eaea;
-      --text-soft:#cdb9b9;
-      --muted:#9a8a8a;
-      --muted-2:#7a6a6a;
-      --green:#9fe0a1;
-    }
-
-    html[data-mood="azure"]{
-      --gold-rgb:127,176,224;
-      --cream-rgb:233,239,247;
-      --bg-rgb:6,8,12;
-      --panel-rgb:11,14,20;
-      --gold:#7fb0e0;
-      --gold-2:#b3d1f5;
-      --gold-deep:#4a6fa8;
-      --on-gold:#050b12;
-      --bg:#06080c;
-      --bg-2:#080b11;
-      --bg-alt:#070a0e;
-      --bg-deep:#05070a;
-      --surface:#0c1118;
-      --surface-2:#10161f;
-      --surface-3:#0a0f16;
-      --cream:#e9eff7;
-      --text-soft:#b6c3d3;
-      --muted:#8a97a6;
-      --muted-2:#6b7684;
-      --green:#8fe0b8;
-    }
-
-    html[data-mood="violet"]{
-      --gold-rgb:178,150,232;
-      --cream-rgb:239,234,247;
-      --bg-rgb:8,7,12;
-      --panel-rgb:14,12,20;
-      --gold:#b296e8;
-      --gold-2:#d6c4f7;
-      --gold-deep:#7b5fb8;
-      --on-gold:#0b0714;
-      --bg:#08070c;
-      --bg-2:#0a0910;
-      --bg-alt:#07060a;
-      --bg-deep:#050409;
-      --surface:#110f18;
-      --surface-2:#16131f;
-      --surface-3:#0e0c15;
-      --cream:#efeaf7;
-      --text-soft:#c0b8d0;
-      --muted:#918aa0;
-      --muted-2:#736d80;
-      --green:#a7e0c0;
-    }
-
     html[data-mood="ivory"]{
       --gold-rgb:138,106,58;
       --cream-rgb:27,24,19;
@@ -165,9 +67,7 @@
       --shadow-panel:0 40px 80px -44px rgba(110,90,60,.4);
     }
 
-    html.mood-transition *,
-    html.mood-transition *::before,
-    html.mood-transition *::after{
+    html.mood-transition *, html.mood-transition *::before, html.mood-transition *::after{
       transition: background-color .6s ease, border-color .6s ease, color .6s ease,
                   fill .6s ease, box-shadow .6s ease, opacity .6s ease !important;
     }
@@ -185,8 +85,7 @@
       -webkit-font-smoothing:antialiased;
       -moz-osx-font-smoothing:grayscale;
     }
-    body.loading{overflow:hidden}
-    body.menu-open,body.modal-open{overflow:hidden}
+    body.menu-open{overflow:hidden}
     img{max-width:100%;display:block}
     a{color:inherit;text-decoration:none}
     button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
@@ -203,71 +102,14 @@
     .container{width:min(1240px,calc(100% - 48px));margin-inline:auto}
     .section{position:relative;padding:clamp(96px,12vw,168px) 0}
     .section[id]{scroll-margin-top:96px}
-    .skip-link{
-      position:fixed;top:-100px;left:20px;z-index:10000;
-      background:var(--gold);color:var(--on-gold);padding:12px 18px;
-      font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
-      transition:top .3s;
-    }
-    .skip-link:focus{top:20px}
-
-    /* Preloader */
-    #preloader{
-      position:fixed;inset:0;z-index:9999;
-      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
-      background:var(--bg);
-      transition:opacity .9s var(--ease),visibility .9s var(--ease);
-    }
-    body.loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}
-    .preloader-mark{
-      font-family:var(--font-display);
-      font-size:clamp(2.8rem,8vw,6rem);
-      font-weight:400;letter-spacing:-.02em;line-height:1;
-    }
-    .preloader-mark em{font-style:italic;color:var(--gold);font-weight:300}
-    .preloader-bar{width:min(280px,60vw);height:1px;background:rgba(var(--gold-rgb),.18);position:relative;overflow:hidden}
-    .preloader-bar span{position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold-2));transition:width .25s linear}
-    .preloader-count{font-size:.58rem;letter-spacing:.34em;color:var(--muted);font-variant-numeric:tabular-nums}
-
-    /* Cursor */
-    .cursor-dot,.cursor-ring{
-      position:fixed;top:0;left:0;z-index:9998;pointer-events:none;border-radius:50%;
-      opacity:0;transition:opacity .35s;
-    }
-    .cursor-dot{width:5px;height:5px;background:var(--gold);margin:-2.5px 0 0 -2.5px}
-    .cursor-ring{
-      width:34px;height:34px;margin:-17px 0 0 -17px;
-      border:1px solid rgba(var(--gold-rgb),.5);
-      transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s,border-color .35s,opacity .35s;
-    }
-    .cursor-ring.cursor-active{
-      width:58px;height:58px;margin:-29px 0 0 -29px;
-      background:rgba(var(--gold-rgb),.08);border-color:var(--gold);
-    }
-    @media(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
 
     /* Grain */
-    .grain{
-      position:fixed;inset:0;z-index:9997;pointer-events:none;opacity:var(--grain-opacity);
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
-      background-size:180px 180px;
-      mix-blend-mode:overlay;
-    }
+    .grain{position:fixed;inset:0;z-index:9997;pointer-events:none;opacity:var(--grain-opacity);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");background-size:180px 180px;mix-blend-mode:overlay}
     html[data-mood="ivory"] .grain{mix-blend-mode:multiply}
 
-    /* Progress */
-    .progress-bar{position:fixed;top:0;left:0;width:100%;height:2px;z-index:1001;background:transparent;pointer-events:none}
-    .progress-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold-2));box-shadow:0 0 18px rgba(var(--gold-rgb),.55)}
-
     /* Reveal */
-    .reveal{
-      opacity:0;transform:translateY(38px);
-      transition:opacity 1s var(--ease),transform 1s var(--ease);
-      transition-delay:var(--delay,0s);
-      will-change:opacity,transform;
-    }
+    .reveal{opacity:0;transform:translateY(38px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--delay,0s);will-change:opacity,transform}
     .reveal.in-view{opacity:1;transform:none}
-
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
       *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -275,16 +117,17 @@
     }
 
     /* ============================================================
-       02. HEADER / NAV
+       02. HEADER — transparent at top, image visible beneath
     ============================================================ */
     .site-header{
       position:fixed;inset:0 0 auto;z-index:1000;
       padding:18px 0;
+      background:transparent;
       border-bottom:1px solid transparent;
       transition:padding .45s var(--ease),background .45s,border-color .45s,backdrop-filter .45s;
     }
     .site-header.scrolled{
-      padding:11px 0;
+      padding:10px 0;
       background:rgba(var(--bg-rgb),.82);
       backdrop-filter:blur(22px);
       -webkit-backdrop-filter:blur(22px);
@@ -293,19 +136,17 @@
     .header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
 
     .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
-    .brand-text{font-family:var(--font-display);font-size:1.7rem;font-weight:700;line-height:1;letter-spacing:.01em;transition:font-size .35s var(--ease)}
+    .brand-text{
+      font-family:var(--font-display);
+      font-size:1.9rem;font-weight:700;line-height:1;
+      letter-spacing:-.02em;
+      color:var(--cream);
+      transition:font-size .35s var(--ease);
+    }
 
-    /* Desktop nav */
-    .nav{display:flex;align-items:center;gap:clamp(14px,1.6vw,26px)}
-    .nav a{
-      position:relative;padding:6px 0;
-      font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;
-      color:var(--muted);transition:color .3s;white-space:nowrap;
-    }
-    .nav a::after{
-      content:'';position:absolute;left:0;bottom:0;width:0;height:1px;
-      background:var(--gold);transition:width .35s var(--ease);
-    }
+    .nav{display:flex;align-items:center;gap:clamp(18px,2vw,30px)}
+    .nav a{position:relative;padding:6px 0;font-size:.66rem;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);transition:color .3s;white-space:nowrap}
+    .nav a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .35s var(--ease)}
     .nav a:hover,.nav a.active{color:var(--cream)}
     .nav a:hover::after,.nav a.active::after{width:100%}
 
@@ -313,8 +154,7 @@
     .nav-toggle{
       width:44px;height:44px;display:none;flex-direction:column;
       align-items:center;justify-content:center;gap:6px;
-      border:1px solid var(--line);background:rgba(var(--panel-rgb),.4);
-      border-radius:50%;
+      border:1px solid var(--line);background:rgba(var(--panel-rgb),.4);border-radius:50%;
       transition:border-color .3s,background .3s,width .35s var(--ease),height .35s var(--ease);
     }
     .nav-toggle span{width:18px;height:1px;background:var(--cream);transition:transform .35s var(--ease),opacity .35s}
@@ -322,70 +162,54 @@
     .nav-toggle.open span:first-child{transform:translateY(3.5px) rotate(45deg)}
     .nav-toggle.open span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 
-    /* Mood picker */
-    .mood-picker{position:relative}
     .mood-toggle{
       width:44px;height:44px;display:grid;place-items:center;
       border:1px solid var(--line);background:rgba(var(--panel-rgb),.4);
       color:var(--gold);font-size:.86rem;border-radius:50%;
-      transition:border-color .3s,background .3s,color .3s,width .35s var(--ease),height .35s var(--ease);
+      transition:border-color .3s,background .3s,color .3s,transform .4s var(--ease),width .35s var(--ease),height .35s var(--ease);
     }
-    .mood-toggle:hover{border-color:var(--gold);color:var(--gold-2)}
-    .mood-panel{
-      position:absolute;top:calc(100% + 14px);right:0;width:230px;padding:10px;
-      background:var(--surface);border:1px solid var(--line);
-      box-shadow:var(--shadow-card);
-      opacity:0;visibility:hidden;transform:translateY(-10px);
-      transition:opacity .3s var(--ease),visibility .3s,transform .3s var(--ease);
-      z-index:60;
-    }
-    .mood-panel.open{opacity:1;visibility:visible;transform:none}
-    .mood-panel h4{
-      font-size:.5rem;letter-spacing:.22em;text-transform:uppercase;
-      color:var(--muted);padding:6px 8px 10px;font-weight:500;
-    }
-    .mood-option{
-      width:100%;display:flex;align-items:center;gap:10px;
-      padding:9px 10px;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;
-      color:var(--muted);text-align:left;
-      transition:background .3s,color .3s,padding-left .3s;
-    }
-    .mood-option:hover{background:rgba(var(--gold-rgb),.07);color:var(--cream);padding-left:14px}
-    .mood-option.active{color:var(--cream)}
-    .mood-swatch{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);flex-shrink:0}
-    .mood-option.active .mood-swatch{box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--gold)}
+    .mood-toggle:hover{border-color:var(--gold);color:var(--gold-2);transform:rotate(-12deg)}
 
     /* Mobile menu */
     .mobile-menu{
       position:fixed;inset:0;z-index:999;
       display:flex;flex-direction:column;justify-content:space-between;
-      padding:110px 24px 40px;
-      background:rgba(var(--bg-rgb),.98);
-      backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+      padding:110px 32px 44px;
+      background:rgba(var(--bg-rgb),.96);
+      backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
       opacity:0;visibility:hidden;pointer-events:none;
       transition:opacity .45s var(--ease),visibility .45s;
     }
     .mobile-menu.open{opacity:1;visibility:visible;pointer-events:auto}
-    .mobile-menu nav{display:flex;flex-direction:column}
+    .mobile-menu nav{display:flex;flex-direction:column;gap:2px;overflow-y:auto}
     .mobile-menu nav a{
       display:flex;justify-content:space-between;align-items:center;
-      padding:12px 0;border-bottom:1px solid var(--line);
-      font-family:var(--font-display);font-size:clamp(1.7rem,7.5vw,2.8rem);
-      line-height:1.1;color:var(--cream);
+      padding:14px 4px;border-bottom:1px solid var(--line);
+      font-family:var(--font-display);font-size:clamp(1.9rem,8vw,3.2rem);
+      line-height:1.1;color:var(--cream);letter-spacing:-.01em;
       transition:padding-left .35s var(--ease),color .35s;
     }
-    .mobile-menu nav a:hover{padding-left:10px;color:var(--gold)}
-    .mobile-menu nav a i{font-size:.75rem;color:var(--gold)}
+    .mobile-menu nav a:hover{padding-left:12px;color:var(--gold)}
+    .mobile-menu nav a i{font-size:.7rem;color:var(--gold);opacity:.7;transition:transform .35s var(--ease)}
+    .mobile-menu nav a:hover i{transform:translateX(4px)}
+    .mobile-menu-foot p{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+    .social-row{display:flex;flex-wrap:wrap;gap:10px}
+    .social-link{
+      width:42px;height:42px;display:grid;place-items:center;
+      border:1px solid var(--line);color:var(--muted);font-size:.86rem;
+      transition:background .35s,color .35s,border-color .35s,translate .35s var(--ease);
+    }
+    .social-link:hover{background:var(--gold);border-color:var(--gold);color:var(--on-gold);translate:0 -4px}
 
     /* ============================================================
-       03. BUTTONS
+       03. BUTTONS & WAVE (Get Started — new font)
     ============================================================ */
     .btn{
       display:inline-flex;align-items:center;justify-content:center;gap:10px;
       padding:14px 24px;
+      font-family:var(--font-body);
       font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
-      border:1px solid var(--line);
-      position:relative;overflow:hidden;
+      border:1px solid var(--line);position:relative;overflow:hidden;
       transition:background .35s,color .35s,border-color .35s,translate .35s var(--ease),box-shadow .35s;
       white-space:nowrap;
     }
@@ -396,117 +220,101 @@
     .btn-ghost{background:rgba(var(--panel-rgb),.35);color:var(--cream)}
     .btn-ghost:hover{border-color:var(--gold);background:rgba(var(--gold-rgb),.08);color:var(--gold-2)}
 
+    .wave{
+      position:relative;isolation:isolate;
+      padding:22px 46px;
+      font-family:var(--font-brand);
+      font-weight:700;letter-spacing:.02em;color:var(--on-gold);
+      display:inline-flex;align-items:center;justify-content:center;
+      font-size:.82rem;text-transform:uppercase;
+      transition:filter .35s,transform .35s var(--ease);
+    }
+    .wave svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:var(--gold);transition:fill .35s}
+    .wave:hover{filter:drop-shadow(0 0 18px rgba(var(--gold-rgb),.85));transform:translateY(-2px)}
+    .wave:hover svg{fill:var(--gold-2)}
+    .wave:active{transform:scale(.98)}
+
     /* ============================================================
-       04. HERO — FULL BACKGROUND IMAGE + WORD BEHIND IT
+       04. HERO — full-bleed background under transparent header
     ============================================================ */
     .hero{
       position:relative;
-      margin-top:78px;
-      height:calc(100vh - 78px);
-      height:calc(100svh - 78px);
-      min-height:480px;
+      height:100vh;
+      height:100svh;
+      min-height:560px;
+      margin-top:0;
       overflow:hidden;
       isolation:isolate;
     }
-
-    /* The big word sits BEHIND the photo (lower z-index) */
-    .word{
-      position:absolute;
-      left:0;right:0;
-      top:44%;
-      transform:translateY(-50%);
-      z-index:1;
-      pointer-events:none;
-      user-select:none;
-      text-align:center;
-      font-family:var(--font-display);
-      font-weight:700;
-      font-size:29vw;
-      line-height:.8;
-      letter-spacing:-.03em;
-      white-space:nowrap;
-      color:var(--gold);
-      background:radial-gradient(circle 190px at var(--tx,-999px) var(--ty,-999px),#fff,var(--gold-2) 40%,transparent 72%),linear-gradient(var(--gold),var(--gold));
-      -webkit-background-clip:text;background-clip:text;color:transparent;
-      opacity:.95;
-    }
-
-    /* Full-bleed photo, above the word */
-    .photo{
-      position:absolute;inset:0;
-      z-index:2;
-      overflow:hidden;
+    .hero .photo{
+      position:absolute;inset:0;overflow:hidden;
       background:var(--surface-2);
+      z-index:0;
     }
-    .photo img{
+    .hero .photo img{
       position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
       transition:transform 1s var(--ease);
     }
-    .photo:hover img{transform:scale(1.03)}
-    .photo .bw{filter:grayscale(1);clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,50%))}
-    .photo .front{
+    .hero .photo:hover img{transform:scale(1.04)}
+    .hero .photo .bw{
+      filter:grayscale(1);
+      clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,50%));
+      transition:clip-path .1s linear;
+    }
+    .hero .photo .front{
       -webkit-mask-image:linear-gradient(transparent 46%,#000 58%);
       mask-image:linear-gradient(transparent 46%,#000 58%);
     }
-    .photo .bw.front{filter:grayscale(1)}
-
-    /* Dark gradient so the word shows through + text is readable */
-    .hero-shade{
-      position:absolute;inset:0;z-index:3;pointer-events:none;
-      background:
-        linear-gradient(180deg,rgba(var(--bg-rgb),.55) 0%,rgba(var(--bg-rgb),.05) 30%,rgba(var(--bg-rgb),.15) 55%,rgba(var(--bg-rgb),.92) 100%),
-        radial-gradient(ellipse 60% 50% at 50% 45%,transparent 40%,rgba(var(--bg-rgb),.35) 100%);
+    .hero .photo .bw.front{
+      -webkit-mask-image:linear-gradient(transparent 46%,#000 58%);
+      mask-image:linear-gradient(transparent 46%,#000 58%);
     }
 
-    /* Bottom content: description + button */
-    .hero-bottom{
-      position:absolute;
-      left:0;right:0;bottom:0;
-      z-index:4;
-      padding:0 clamp(16px,4vw,48px) clamp(28px,5vw,54px);
-      display:flex;
-      justify-content:space-between;
-      align-items:flex-end;
-      gap:24px;
-      flex-wrap:wrap;
-    }
-    .hero-bottom p{
-      max-width:52ch;
-      font-size:clamp(.92rem,1.3vw,1.08rem);
-      line-height:1.8;
-      color:var(--text-soft);
-      text-shadow:0 1px 20px rgba(0,0,0,.6);
-    }
-    .hero-bottom .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
-
-    .wave{
-      position:relative;isolation:isolate;
-      padding:24px 46px;
-      font-weight:600;letter-spacing:.08em;
-      color:var(--on-gold);
-      display:inline-block;
-      font-size:.72rem;text-transform:uppercase;
-      transition:filter .3s;
-    }
-    .wave svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:var(--gold);transition:fill .3s}
-    .wave:hover{filter:drop-shadow(0 0 16px rgba(var(--gold-rgb),.8))}
-    .wave:hover svg{fill:var(--gold-2)}
-
-    .pop{animation:pop .45s var(--ease)}
-    @keyframes pop{40%{scale:1.14;box-shadow:0 0 28px rgba(var(--gold-rgb),.9);filter:drop-shadow(0 0 20px var(--gold))}}
-
-    /* Scroll cue */
-    .scroll-cue{
-      position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
-      z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;
-      font-size:.48rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
+    .hero .word{
+      position:absolute;left:0;right:0;
+      top:calc(48% - .6em);
+      margin:0;
+      font-family:var(--font-brand);
+      font-weight:700;
+      font-size:29vw;
+      line-height:.8;
+      text-align:center;
       pointer-events:none;
+      user-select:none;
+      z-index:2;
+      letter-spacing:-.04em;
+      background:
+        radial-gradient(circle 190px at var(--tx,-999px) var(--ty,-999px),#fff,var(--gold-2) 40%,transparent 72%),
+        linear-gradient(var(--gold),var(--gold));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
     }
-    .scroll-cue .line{position:relative;display:block;width:1px;height:36px;overflow:hidden;background:linear-gradient(var(--gold),transparent)}
-    .scroll-cue .line::after{
-      content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;
-      background:var(--gold);animation:scrollLine 2.2s infinite;
+
+    .hero-caption{
+      position:absolute;left:0;right:0;bottom:0;
+      z-index:3;
+      padding:0 0 28px;
+      background:linear-gradient(transparent,rgba(var(--bg-rgb),.75) 70%);
     }
+    .hero-caption .container{
+      display:flex;justify-content:space-between;align-items:flex-end;
+      gap:24px;flex-wrap:wrap;
+    }
+    .hero-caption p{
+      max-width:52ch;
+      font-size:clamp(.95rem,1.4vw,1.15rem);
+      line-height:1.7;
+      color:var(--text-soft);
+    }
+
+    .hero-scroll{
+      position:absolute;left:50%;bottom:26px;transform:translateX(-50%);
+      z-index:4;display:flex;flex-direction:column;align-items:center;gap:10px;
+      font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
+      opacity:0;transition:opacity 1s .6s;
+    }
+    body.loaded .hero-scroll{opacity:1}
+    .hero-scroll .line{position:relative;display:block;width:1px;height:44px;overflow:hidden;background:linear-gradient(var(--gold),transparent)}
+    .hero-scroll .line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--gold);animation:scrollLine 2.2s infinite}
 
     /* ============================================================
        05. MARQUEE
@@ -514,15 +322,12 @@
     .marquee{
       position:relative;z-index:5;
       border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-      padding:22px 0;overflow:hidden;background:rgba(var(--bg-rgb),.6);
+      padding:20px 0;overflow:hidden;background:rgba(var(--bg-rgb),.6);
     }
     .marquee-track{display:flex;width:max-content;animation:marquee 32s linear infinite}
     .marquee:hover .marquee-track{animation-play-state:paused}
     .marquee-group{display:flex;align-items:center;gap:42px;padding-right:42px}
-    .marquee-group span{
-      font-family:var(--font-display);font-style:italic;
-      font-size:clamp(1.35rem,2.3vw,2.1rem);line-height:1;color:var(--cream);white-space:nowrap;
-    }
+    .marquee-group span{font-family:var(--font-display);font-style:italic;font-size:clamp(1.3rem,2.2vw,2rem);line-height:1;color:var(--cream);white-space:nowrap}
     .marquee-group i{color:var(--gold);font-size:.62rem}
 
     /* ============================================================
@@ -556,8 +361,57 @@
     }
 
     /* ============================================================
-       07. GENERIC CARDS GRID
+       07. ABOUT
     ============================================================ */
+    .about{
+      background:
+        radial-gradient(ellipse 60% 50% at 100% 0%,rgba(var(--gold-rgb),.09),transparent 60%),
+        linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);
+    }
+    .about-grid{
+      display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+      gap:clamp(38px,6vw,84px);align-items:start;
+    }
+    .dossier{
+      position:sticky;top:112px;
+      padding:12px;overflow:hidden;
+      border:1px solid var(--line);
+      background:linear-gradient(160deg,rgba(var(--gold-rgb),.07),transparent 45%),var(--surface);
+    }
+    .dossier::before{content:'';position:absolute;top:0;right:0;width:140px;height:140px;pointer-events:none;background:radial-gradient(circle at top right,rgba(var(--gold-rgb),.18),transparent 70%)}
+    .dossier-inner{position:relative;border:1px solid rgba(var(--gold-rgb),.15);padding:clamp(24px,3vw,36px)}
+    .dossier-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:24px}
+    .dossier-status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--line);font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+    .dossier-status i{width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulseDot 2s infinite}
+    .dossier h3{font-family:var(--font-brand);font-size:2rem;font-weight:700;line-height:1.05;letter-spacing:-.02em}
+    .dossier-role{margin-top:7px;color:var(--gold);font-size:.58rem;letter-spacing:.19em;text-transform:uppercase}
+    .dossier-meta{display:flex;flex-direction:column;gap:10px;margin:26px 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.76rem;color:var(--muted)}
+    .dossier-meta span{display:flex;align-items:center;gap:10px}
+    .dossier-meta i{width:14px;text-align:center;color:var(--gold);font-size:.7rem}
+    .dossier-quote{font-family:var(--font-display);font-style:italic;font-size:1.28rem;line-height:1.45;color:var(--cream)}
+    .signature{margin-top:14px;font-family:var(--font-brand);font-weight:700;font-size:1.6rem;color:var(--gold);letter-spacing:-.02em}
+
+    .about-copy p{margin-bottom:22px;max-width:62ch;color:var(--text-soft);font-size:.96rem;line-height:1.9}
+    .about-copy p:first-child::first-letter{float:left;padding:6px 12px 0 0;font-family:var(--font-display);font-size:4.6rem;line-height:.78;color:var(--gold);font-weight:400}
+
+    .info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:36px;border-top:1px solid var(--line)}
+    .info-item{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px solid var(--line)}
+    .info-item dt{font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+    .info-item dd{font-size:.82rem;color:var(--cream);text-align:right;font-weight:400}
+
+    .stats-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:42px;background:var(--line);border:1px solid var(--line)}
+    .stat{background:var(--bg);padding:24px 18px}
+    .stat strong{display:block;font-family:var(--font-display);font-weight:400;font-size:clamp(2.1rem,3.2vw,3.3rem);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+    .stat span{display:block;margin-top:8px;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.45}
+
+    /* ============================================================
+       08. SERVICES
+    ============================================================ */
+    .services{
+      background:
+        radial-gradient(ellipse 50% 40% at 0% 100%,rgba(var(--gold-rgb),.08),transparent 60%),
+        linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 100%);
+    }
     .services-grid{
       display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
       gap:1px;background:var(--line);border:1px solid var(--line);
@@ -568,17 +422,9 @@
       min-height:260px;padding:clamp(26px,3vw,40px);
       background:var(--bg);
       transition:background .5s,translate .5s var(--ease),box-shadow .5s;
-      cursor:pointer;
     }
-    .service-card::before{
-      content:'';position:absolute;inset:0;pointer-events:none;
-      background:radial-gradient(circle at 82% 0%,rgba(var(--gold-rgb),.13),transparent 55%);
-      opacity:0;transition:opacity .5s;
-    }
-    .service-card:hover{
-      z-index:1;background:var(--bg-2);translate:0 -6px;
-      box-shadow:var(--shadow-card);
-    }
+    .service-card::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 82% 0%,rgba(var(--gold-rgb),.13),transparent 55%);opacity:0;transition:opacity .5s}
+    .service-card:hover{z-index:1;background:var(--bg-2);translate:0 -6px;box-shadow:var(--shadow-card)}
     .service-card:hover::before{opacity:1}
 
     .service-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:38px}
@@ -588,119 +434,157 @@
       transition:background .4s,color .4s,border-color .4s,transform .5s var(--ease);
     }
     .service-card:hover .service-icon{background:var(--gold);border-color:var(--gold);color:var(--on-gold);transform:rotate(-6deg)}
-
-    .service-card h3{
-      font-family:var(--font-display);font-weight:500;
-      font-size:clamp(1.5rem,2vw,1.85rem);line-height:1.12;margin-bottom:12px;
-    }
-    .service-card p{
-      flex:1;margin-bottom:22px;
-      color:var(--muted);font-size:.84rem;line-height:1.78;
-    }
-    .tag-list{
-      display:flex;flex-wrap:wrap;
-      font-size:.54rem;letter-spacing:.13em;text-transform:uppercase;
-      color:rgba(var(--gold-rgb),.68);
-    }
-    .tag-list li::after{content:'/';margin:0 8px;color:rgba(var(--gold-rgb),.28)}
-    .tag-list li:last-child::after{display:none}
+    .service-card h3{font-family:var(--font-display);font-weight:500;font-size:clamp(1.5rem,2vw,1.85rem);line-height:1.12;margin-bottom:12px}
+    .service-card p{flex:1;margin-bottom:22px;color:var(--muted);font-size:.84rem;line-height:1.78}
 
     /* ============================================================
-       08. ENDPOINTS
+       09. HOW IT WORKS
     ============================================================ */
-    .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
-    .filters button.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
-    .ep{
-      display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-      padding:16px 8px;border-bottom:1px solid var(--line);
+    .how{
+      background:
+        linear-gradient(rgba(var(--gold-rgb),.03) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(var(--gold-rgb),.03) 1px,transparent 1px),
+        var(--bg-alt);
+      background-size:82px 82px;
     }
-    .ep b{color:var(--green);width:52px;font-weight:600;font-size:.72rem;letter-spacing:.06em}
-    .ep code{color:var(--cream);overflow-wrap:anywhere;font-size:.82rem}
-    .ep span{color:var(--muted);margin-left:auto;font-size:.78rem}
-
-    pre{overflow-x:auto;padding:24px;background:var(--surface);border:1px solid var(--line);color:var(--text-soft);line-height:1.8;margin-bottom:16px;font-size:.84rem}
-
-    /* ============================================================
-       09. STEPS / LIST
-    ============================================================ */
-    .hobby-list{border-top:1px solid var(--line)}
-    .hobby-row{
+    .steps-list{border-top:1px solid var(--line)}
+    .step-row{
       display:grid;grid-template-columns:48px 54px minmax(0,1fr);
       gap:18px;align-items:center;
       padding:26px 0;border-bottom:1px solid var(--line);
       transition:padding-left .4s var(--ease),background .4s;
     }
-    .hobby-row:hover{
-      padding-left:14px;
-      background:linear-gradient(90deg,rgba(var(--gold-rgb),.07),transparent 72%);
-    }
-    .hobby-index{font-family:var(--font-display);font-size:.92rem;color:var(--muted-2)}
-    .hobby-icon{
+    .step-row:hover{padding-left:14px;background:linear-gradient(90deg,rgba(var(--gold-rgb),.07),transparent 72%)}
+    .step-index{font-family:var(--font-display);font-size:.92rem;color:var(--muted-2)}
+    .step-icon{
       width:44px;height:44px;display:grid;place-items:center;
       border:1px solid var(--line);color:var(--gold);font-size:.98rem;
       transition:background .35s,color .35s,border-color .35s,transform .45s var(--ease);
     }
-    .hobby-row:hover .hobby-icon{background:var(--gold);border-color:var(--gold);color:var(--on-gold);transform:rotate(-5deg)}
-    .hobby-content h3{font-family:var(--font-display);font-weight:500;font-size:1.5rem;line-height:1.1}
-    .hobby-content p{margin-top:4px;color:var(--muted);font-size:.78rem;line-height:1.65}
+    .step-row:hover .step-icon{background:var(--gold);border-color:var(--gold);color:var(--on-gold);transform:rotate(-5deg)}
+    .step-content h3{font-family:var(--font-display);font-weight:500;font-size:1.5rem;line-height:1.1}
+    .step-content p{margin-top:4px;color:var(--muted);font-size:.78rem;line-height:1.65}
 
     /* ============================================================
-       10. FAQ
+       10. USE CASES
     ============================================================ */
+    .uses{
+      background:
+        radial-gradient(ellipse 60% 50% at 100% 50%,rgba(var(--gold-rgb),.08),transparent 62%),
+        var(--bg);
+    }
+
+    /* ============================================================
+       11. ENDPOINTS
+    ============================================================ */
+    .endpoints{
+      background:
+        radial-gradient(ellipse 55% 40% at 0% 0%,rgba(var(--gold-rgb),.07),transparent 60%),
+        var(--bg-2);
+    }
+    .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+    .filters button.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+    .ep{
+      display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+      padding:18px 12px;border-bottom:1px solid var(--line);
+      transition:background .3s,padding-left .35s var(--ease);
+    }
+    .ep:hover{background:rgba(var(--gold-rgb),.04);padding-left:20px}
+    .ep b{color:var(--green);width:52px;font-weight:600;font-size:.72rem;letter-spacing:.08em}
+    .ep code{color:var(--cream);overflow-wrap:anywhere;font-size:.86rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    .ep span{color:var(--muted);margin-left:auto;font-size:.78rem}
+
+    /* ============================================================
+       12. QUICK START
+    ============================================================ */
+    .quickstart{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-alt) 100%)}
+    .quickstart pre{
+      overflow-x:auto;padding:24px;
+      background:var(--surface);border:1px solid var(--line);
+      color:var(--text-soft);line-height:1.8;margin-bottom:16px;
+      font-size:.84rem;
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    }
+
+    /* ============================================================
+       13. APP
+    ============================================================ */
+    .app{
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 100%,rgba(var(--gold-rgb),.1),transparent 65%),
+        var(--bg-2);
+    }
+
+    /* ============================================================
+       14. FAQ
+    ============================================================ */
+    .faq{
+      background:
+        linear-gradient(90deg,rgba(var(--gold-rgb),.025) 1px,transparent 1px),
+        var(--bg);
+      background-size:120px 100%;
+    }
     details{border-bottom:1px solid var(--line)}
-    summary{display:flex;gap:14px;align-items:center;padding:20px 0;cursor:pointer;font-size:1.05rem;font-family:var(--font-display);font-weight:500}
-    summary i{color:var(--gold);font-size:.85rem}
-    details p{color:var(--muted);padding:0 0 20px 32px;font-size:.86rem;line-height:1.8}
+    summary{
+      display:flex;gap:14px;align-items:center;
+      padding:22px 0;cursor:pointer;font-size:1.05rem;
+      list-style:none;
+      transition:color .3s,padding-left .35s var(--ease);
+    }
+    summary::-webkit-details-marker{display:none}
+    summary:hover{color:var(--gold);padding-left:8px}
+    summary i{color:var(--gold);transition:transform .35s var(--ease)}
+    details[open] summary i{transform:rotate(90deg)}
+    details p{color:var(--muted);padding:0 0 22px 32px;font-size:.9rem;line-height:1.8}
 
     /* ============================================================
-       11. CONTACT / APP / FOOTER
+       15. CONTACT
     ============================================================ */
+    .contact{
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 0%,rgba(var(--gold-rgb),.12),transparent 62%),
+        var(--bg);
+    }
     .contact-panel{
       position:relative;overflow:hidden;text-align:center;
       padding:clamp(56px,8vw,120px) clamp(20px,5vw,80px);
       border:1px solid var(--line);
       background:radial-gradient(ellipse at 50% 0%,rgba(var(--gold-rgb),.14),transparent 62%),var(--surface);
     }
+    .contact-panel::before{
+      content:'US';position:absolute;left:50%;bottom:-.18em;transform:translateX(-50%);
+      font-family:var(--font-display);font-size:clamp(12rem,35vw,34rem);line-height:1;
+      color:rgba(var(--gold-rgb),.035);pointer-events:none;user-select:none;
+    }
     .contact-panel h2{
       position:relative;
       font-family:var(--font-display);font-weight:400;
-      font-size:clamp(2.6rem,5.8vw,5.6rem);line-height:.94;letter-spacing:-.03em;
+      font-size:clamp(2.8rem,6.5vw,6.4rem);line-height:.94;letter-spacing:-.03em;
       margin:18px 0 24px;
     }
     .contact-panel h2 em{font-style:italic;color:var(--gold);font-weight:300}
-    .contact-panel > p{
-      position:relative;
-      max-width:58ch;margin:0 auto 38px;
-      color:var(--muted);font-size:.94rem;line-height:1.88;
-    }
+    .contact-panel > p{position:relative;max-width:58ch;margin:0 auto 38px;color:var(--muted);font-size:.94rem;line-height:1.88}
     .contact-actions{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
 
+    /* ============================================================
+       16. FOOTER
+    ============================================================ */
     .site-footer{border-top:1px solid var(--line);background:var(--bg-deep);padding:clamp(48px,7vw,80px) 0 28px}
     .footer-grid{display:grid;grid-template-columns:1.2fr .45fr .45fr;gap:40px;margin-bottom:48px}
     .footer-brand p{max-width:36ch;margin-top:18px;color:var(--muted);font-size:.82rem;line-height:1.8}
-    .footer-col h4{
-      margin-bottom:16px;font-size:.56rem;letter-spacing:.22em;
-      text-transform:uppercase;color:var(--gold);font-weight:500;
-    }
-    .footer-col a{
-      display:block;padding:6px 0;font-size:.8rem;color:var(--muted);
-      transition:color .3s,padding-left .3s;
-    }
+    .footer-col h4{margin-bottom:16px;font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500}
+    .footer-col a{display:block;padding:6px 0;font-size:.8rem;color:var(--muted);transition:color .3s,padding-left .3s}
     .footer-col a:hover{color:var(--cream);padding-left:5px}
-    .footer-bottom{
-      display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;
-      border-top:1px solid var(--line);padding-top:24px;
-      font-size:.56rem;letter-spacing:.09em;color:var(--muted-2);
-    }
+    .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;border-top:1px solid var(--line);padding-top:24px;font-size:.56rem;letter-spacing:.09em;color:var(--muted-2)}
 
     /* ============================================================
-       12. FLOATING UI
+       17. FLOATING UI
     ============================================================ */
     .back-to-top{
       position:fixed;right:24px;bottom:24px;z-index:900;
-      width:46px;height:46px;display:grid;place-items:center;
+      width:46px;height:46px;display:grid;place-items:center;border-radius:50%;
       border:1px solid var(--line);background:rgba(var(--panel-rgb),.82);
-      backdrop-filter:blur(12px);color:var(--gold);border-radius:50%;
+      backdrop-filter:blur(12px);color:var(--gold);
       opacity:0;visibility:hidden;translate:0 10px;
       transition:opacity .4s,visibility .4s,translate .4s var(--ease),background .3s,color .3s;
     }
@@ -717,27 +601,33 @@
     }
     .toast.show{opacity:1;visibility:visible;translate:-50% 0}
 
+    .pop{animation:pop .45s var(--ease)}
+    @keyframes pop{40%{scale:1.14;box-shadow:0 0 28px rgba(var(--gold-rgb),.9);filter:drop-shadow(0 0 20px var(--gold))}}
+
     /* ============================================================
-       13. KEYFRAMES
+       18. KEYFRAMES
     ============================================================ */
     @keyframes scrollLine{0%{top:-100%}100%{top:110%}}
     @keyframes marquee{to{transform:translateX(-50%)}}
-    @keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+    @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(126,224,161,.45)}70%{box-shadow:0 0 0 7px rgba(126,224,161,0)}100%{box-shadow:0 0 0 0 rgba(126,224,161,0)}}
 
     /* ============================================================
-       14. RESPONSIVE
+       19. RESPONSIVE
     ============================================================ */
     @media(max-width:1180px){
-      .hero-bottom p{max-width:46ch}
+      .hero .word{font-size:31vw}
     }
-
     @media(max-width:1024px){
       .nav{display:none}
       .nav-toggle{display:inline-flex}
+      .about-grid{grid-template-columns:1fr}
+      .dossier{position:static}
       .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       .footer-grid{grid-template-columns:1fr 1fr}
     }
-
+    @media(max-width:900px){
+      .header-actions > .btn{display:none}
+    }
     @media(max-width:760px){
       .container{width:calc(100% - 32px)}
       html{scroll-padding-top:74px}
@@ -745,357 +635,484 @@
 
       .site-header{padding:11px 0}
       .site-header.scrolled{padding:7px 0}
-      .brand-text{font-size:1.4rem}
+      .header-inner{gap:14px}
+      .brand{gap:9px}
+      .brand-text{font-size:1.45rem}
       .nav-toggle{width:38px;height:38px;gap:5px}
       .nav-toggle span{width:16px}
       .mood-toggle{width:38px;height:38px;font-size:.76rem}
 
-      .hero{margin-top:68px;height:calc(100svh - 68px);min-height:420px}
-      .word{font-size:34vw;top:40%}
-      .hero-bottom{
-        padding:0 16px 26px;
-        flex-direction:column;align-items:stretch;gap:18px;
-      }
-      .hero-bottom p{max-width:100%;font-size:.88rem}
-      .hero-bottom .hero-cta{width:100%}
-      .hero-bottom .hero-cta .btn{width:100%}
-      .wave{width:100%;text-align:center}
+      .hero .word{font-size:33vw;top:calc(44% - .6em)}
+      .hero-caption{padding-bottom:22px}
+      .hero-caption .container{flex-direction:column;align-items:stretch;gap:18px}
+      .hero-caption .wave{width:100%;text-align:center}
+      .hero-scroll{display:none}
 
       .section-head{grid-template-columns:1fr;gap:22px}
       .section-lead{justify-self:start}
       .services-grid{grid-template-columns:1fr}
-      .hobby-row{grid-template-columns:30px 42px minmax(0,1fr);gap:12px}
-      .hobby-content h3{font-size:1.3rem}
+      .stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .info-grid{grid-template-columns:1fr}
       .footer-grid{grid-template-columns:1fr}
       .ep span{margin-left:66px;width:100%}
+      .step-row{grid-template-columns:30px 42px minmax(0,1fr);gap:12px}
+      .step-content h3{font-size:1.3rem}
+    }
+    @media(max-width:520px){
+      .hero .word{font-size:35vw}
+      .btn{padding:13px 18px;font-size:.58rem}
+      .service-card{min-height:auto}
       .footer-bottom{flex-direction:column}
       .back-to-top{right:16px;bottom:16px}
       .toast{bottom:78px;font-size:.54rem;padding:10px 14px}
       .contact-actions .btn{width:100%}
-      .scroll-cue{display:none}
     }
-
     @media(max-width:390px){
-      .brand-text{font-size:1.2rem}
+      .brand-text{font-size:1.25rem}
       .site-header{padding:9px 0}
       .nav-toggle,.mood-toggle{width:34px;height:34px}
     }
 
     /* ============================================================
-       15. PRINT
+       20. PRINT
     ============================================================ */
     @media print{
-      .site-header,.mobile-menu,.grain,.progress-bar,.scroll-cue,
-      .back-to-top,.toast,.hero-shade,.photo,.word{display:none!important}
+      .site-header,.mobile-menu,.grain,.back-to-top,.toast,
+      .contact-actions,.social-row,.marquee,.mood-toggle{display:none!important}
       html{scroll-behavior:auto}
       body{background:#fff!important;color:#111!important}
-      .hero{min-height:auto;height:auto;margin:0;padding:40px 0;display:block;overflow:visible}
-      .hero-bottom{position:static;padding:0;flex-wrap:wrap}
-      .hero-bottom p{color:#111!important}
+      .hero{min-height:auto;height:auto;display:block}
+      .hero .photo{position:relative;height:320px}
       .section{padding:36px 0;border-top:1px solid #ddd}
-      .section-title,.service-card h3,.hobby-content h3,.contact-panel h2{color:#111!important}
-      .section-title em,.contact-panel h2 em,.hobby-index{color:#8a6d3b!important}
-      .service-card,.contact-panel,.stats-row{border-color:#ddd!important;background:#fff!important;box-shadow:none!important}
-      .service-card{min-height:auto;break-inside:avoid}
+      .section-title,.dossier h3,.service-card h3,.step-content h3,.contact-panel h2{color:#111!important}
+      .section-title em,.contact-panel h2 em,.dossier-role,.signature,.stat strong{color:#8a6d3b!important}
+      a{color:#111!important;text-decoration:underline}
       .reveal{opacity:1!important;transform:none!important}
     }
 </style>
 </head>
 <body>
-<header class="site-header" id="header"><div class="container header-inner">
-<a class="brand" href="#home"><span class="brand-text">Engez</span></a>
-<nav class="nav" aria-label="Primary">
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#services">Categories</a>
-<a href="#endpoints">Endpoints</a>
-<a href="#how">How it works</a>
-<a href="#uses">Use cases</a>
-<a href="#faq">FAQ</a>
-<a href="#contact">Contact</a>
-</nav>
-<div class="header-actions">
-<button class="mood-toggle" id="theme" aria-label="Switch day or night theme"><i class="fa-solid fa-sun"></i></button>
-<button class="nav-toggle" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-</div></div></header>
+<div class="grain"></div>
 
-<div class="mobile-menu" id="menu"><nav aria-label="Mobile">
-<a href="#home"><span>Home</span><i class="fa-solid fa-arrow-right"></i></a>
-<a href="#about"><span>About</span><i class="fa-solid fa-arrow-right"></i></a>
-<a href="#services"><span>API categories</span><i class="fa-solid fa-arrow-right"></i></a>
-<a href="#endpoints"><span>Endpoints</span><i class="fa-solid fa-arrow-right"></i></a>
-<a href="#how"><span>How it works</span><i class="fa-solid fa-arrow-right"></i></a>
-<a href="#start"><span>Quick start</span><i class="fa-solid fa-arrow-right"></i></a>
-<a href="#uses"><span>Use cases</span><i class="fa-solid fa-arrow-right"></i></a>
-<a href="#app"><span>Mobile app</span><i class="fa-solid fa-arrow-right"></i></a>
-<a href="#faq"><span>FAQ</span><i class="fa-solid fa-arrow-right"></i></a>
-<a href="#contact"><span>Contact</span><i class="fa-solid fa-arrow-right"></i></a>
-</nav></div>
+<header class="site-header" id="header">
+  <div class="container header-inner">
+    <a class="brand" href="#home"><span class="brand-text">Engez</span></a>
+    <div class="header-actions">
+      <button class="mood-toggle" id="theme" aria-label="Switch day or night theme"><i class="fa-solid fa-sun"></i></button>
+      <button class="nav-toggle" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="menu">
+  <nav>
+    <a href="#home"><span>Home</span><i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#about"><span>About</span><i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#services"><span>API categories</span><i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#how"><span>How it works</span><i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#uses"><span>Use cases</span><i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#endpoints"><span>Endpoints</span><i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#start"><span>Quick start</span><i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#app"><span>Mobile app</span><i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#faq"><span>FAQ</span><i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#contact"><span>Contact</span><i class="fa-solid fa-arrow-right"></i></a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <p>API services platform</p>
+    <div class="social-row">
+      <a class="social-link" href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a class="social-link" href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+      <a class="social-link" href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a class="social-link" href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+    </div>
+  </div>
+</div>
 
 <main>
-<!-- ===== HERO: full background image + word behind it ===== -->
+<!-- HERO: image is full-bleed background; header is transparent so image shows beneath it -->
 <section class="hero" id="home">
-  <h1 class="word" id="word">Engez</h1>
-  <div class="photo" id="photo" tabindex="0">
+  <div class="photo" id="photo">
     <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2400&q=80" alt="Mountain peaks above the clouds">
     <img class="bw" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2400&q=80" alt="">
     <img class="front" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2400&q=80" alt="">
     <img class="bw front" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2400&q=80" alt="">
+    <h1 class="word" id="word">Engez</h1>
   </div>
-  <div class="hero-shade"></div>
-
-  <div class="hero-bottom">
-    <p>Engez is an API services platform. Pick a category, copy an endpoint and connect it to your product — on the web or in the app.</p>
-    <div class="hero-cta">
-      <a class="wave" href="#about"><svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M20 8Q40-4 60 8T100 8T140 8T180 8Q204 12 198 35T180 62Q160 74 140 62T100 62T60 62T20 62Q-4 58 2 35T20 8Z"/></svg>Get started</a>
-      <a class="btn btn-ghost" href="#endpoints">Browse endpoints <i class="fa-solid fa-arrow-right"></i></a>
+  <div class="hero-caption">
+    <div class="container">
+      <p>Engez is an API services platform. Pick a category, copy an endpoint and connect it to your product — on the web or in the app.</p>
+      <a class="wave" href="#about">
+        <svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M20 8Q40-4 60 8T100 8T140 8T180 8Q204 12 198 35T180 62Q160 74 140 62T100 62T60 62T20 62Q-4 58 2 35T20 8Z"/></svg>
+        Get Started
+      </a>
     </div>
   </div>
-  <div class="scroll-cue"><span class="line"></span>scroll</div>
+  <div class="hero-scroll" aria-hidden="true">
+    <span class="line"></span>
+    <span>Scroll</span>
+  </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track">
-<div class="marquee-group"><span>Payments</span><i class="fa-solid fa-asterisk"></i><span>Messaging</span><i class="fa-solid fa-asterisk"></i><span>Maps</span><i class="fa-solid fa-asterisk"></i><span>Identity</span><i class="fa-solid fa-asterisk"></i><span>AI tools</span><i class="fa-solid fa-asterisk"></i><span>Storage</span><i class="fa-solid fa-asterisk"></i></div>
-<div class="marquee-group"><span>Payments</span><i class="fa-solid fa-asterisk"></i><span>Messaging</span><i class="fa-solid fa-asterisk"></i><span>Maps</span><i class="fa-solid fa-asterisk"></i><span>Identity</span><i class="fa-solid fa-asterisk"></i><span>AI tools</span><i class="fa-solid fa-asterisk"></i><span>Storage</span><i class="fa-solid fa-asterisk"></i></div>
-</div></div>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-group"><span>Tools</span><i class="fa-solid fa-asterisk"></i><span>Messaging</span><i class="fa-solid fa-asterisk"></i><span>Games</span><i class="fa-solid fa-asterisk"></i><span>Downloads</span><i class="fa-solid fa-asterisk"></i><span>AI tools</span><i class="fa-solid fa-asterisk"></i><span>Storage</span><i class="fa-solid fa-asterisk"></i></div>
+    <div class="marquee-group"><span>Games</span><i class="fa-solid fa-asterisk"></i><span>Messaging</span><i class="fa-solid fa-asterisk"></i><span>Downloads</span><i class="fa-solid fa-asterisk"></i><span>Identity</span><i class="fa-solid fa-asterisk"></i><span>AI tools</span><i class="fa-solid fa-asterisk"></i><span>Storage</span><i class="fa-solid fa-asterisk"></i></div>
+  </div>
+</div>
 
-<section class="section" id="about"><div class="container">
-  <div class="section-head">
-    <div class="section-label reveal"><span class="label-num">01</span><span class="label-line"></span>About</div>
-    <h2 class="section-title reveal">One place <em>for your APIs.</em></h2>
-    <p class="section-lead reveal">Engez brings services together so you can build without starting from zero.</p>
-  </div>
-  <div class="services-grid">
-    <article class="service-card reveal"><div class="service-top"><span class="service-icon"><i class="fa-solid fa-layer-group"></i></span></div><h3>Organised by category</h3><p>Find the service you need without searching through everything.</p></article>
-    <article class="service-card reveal"><div class="service-top"><span class="service-icon"><i class="fa-solid fa-plug"></i></span></div><h3>Ready endpoints</h3><p>Connect a feature to your product with a standard web request.</p></article>
-    <article class="service-card reveal"><div class="service-top"><span class="service-icon"><i class="fa-solid fa-mobile-screen"></i></span></div><h3>Web and app</h3><p>Use the platform in your browser or through the app.</p></article>
-  </div>
-</div></section>
-
-<section class="section services" id="services"><div class="container">
-  <div class="section-head">
-    <div class="section-label reveal"><span class="label-num">02</span><span class="label-line"></span>API categories</div>
-    <h2 class="section-title reveal">Services <em>by category.</em></h2>
-    <p class="section-lead reveal">Choose a category to see its endpoints.</p>
-  </div>
-  <div class="services-grid" id="cats"></div>
-</div></section>
-
-<section class="section" id="endpoints"><div class="container">
-  <div class="section-head">
-    <div class="section-label reveal"><span class="label-num">03</span><span class="label-line"></span>Endpoints</div>
-    <h2 class="section-title reveal">Ready <em>to connect.</em></h2>
-    <p class="section-lead reveal">Sample endpoints. Replace them with your real ones.</p>
-  </div>
-  <div class="filters" id="filters"></div>
-  <div id="list" aria-live="polite"></div>
-</div></section>
-
-<section class="section" id="how"><div class="container">
-  <div class="section-head">
-    <div class="section-label reveal"><span class="label-num">04</span><span class="label-line"></span>How it works</div>
-    <h2 class="section-title reveal">From signup <em>to first call.</em></h2>
-    <p class="section-lead reveal">Four steps in order.</p>
-  </div>
-  <div class="hobby-list">
-    <div class="hobby-row reveal"><span class="hobby-index">01</span><span class="hobby-icon"><i class="fa-solid fa-user-plus"></i></span><div class="hobby-content"><h3>Create an account</h3><p>Sign up to get your own workspace.</p></div></div>
-    <div class="hobby-row reveal"><span class="hobby-index">02</span><span class="hobby-icon"><i class="fa-solid fa-key"></i></span><div class="hobby-content"><h3>Get your API key</h3><p>The key identifies your requests. Keep it private.</p></div></div>
-    <div class="hobby-row reveal"><span class="hobby-index">03</span><span class="hobby-icon"><i class="fa-solid fa-list"></i></span><div class="hobby-content"><h3>Choose an endpoint</h3><p>Open a category and copy the address.</p></div></div>
-    <div class="hobby-row reveal"><span class="hobby-index">04</span><span class="hobby-icon"><i class="fa-solid fa-rocket"></i></span><div class="hobby-content"><h3>Send your request</h3><p>Add it to your code and read the response.</p></div></div>
-  </div>
-</div></section>
-
-<section class="section" id="start"><div class="container">
-  <div class="section-head">
-    <div class="section-label reveal"><span class="label-num">05</span><span class="label-line"></span>Quick start</div>
-    <h2 class="section-title reveal">Your first <em>request.</em></h2>
-    <p class="section-lead reveal">Add your key and send the call. The address below is an example.</p>
-  </div>
-  <pre class="reveal"><code id="code">curl https://api.engez.example/v1/maps/geocode?q=Cairo \
-  -H "Authorization: Bearer YOUR_API_KEY"</code></pre>
-  <button class="btn btn-primary" id="copyCode"><i class="fa-regular fa-copy"></i> Copy code</button>
-</div></section>
-
-<section class="section" id="uses"><div class="container">
-  <div class="section-head">
-    <div class="section-label reveal"><span class="label-num">06</span><span class="label-line"></span>Use cases</div>
-    <h2 class="section-title reveal">Built for <em>what you make.</em></h2>
-    <p class="section-lead reveal">A few examples of what you can connect.</p>
-  </div>
-  <div class="services-grid">
-    <article class="service-card reveal"><div class="service-top"><span class="service-icon"><i class="fa-solid fa-cart-shopping"></i></span></div><h3>Online stores</h3><p>Take payments and message customers about orders.</p></article>
-    <article class="service-card reveal"><div class="service-top"><span class="service-icon"><i class="fa-solid fa-truck-fast"></i></span></div><h3>Delivery apps</h3><p>Locate addresses and plan routes.</p></article>
-    <article class="service-card reveal"><div class="service-top"><span class="service-icon"><i class="fa-solid fa-graduation-cap"></i></span></div><h3>Learning platforms</h3><p>Sign students in and store course files.</p></article>
-  </div>
-</div></section>
-
-<section class="section" id="app"><div class="container">
-  <div class="contact-panel reveal">
-    <h2>Engez <em>in your pocket.</em></h2>
-    <p>Browse categories and follow your API usage from the mobile app.</p>
-    <div class="contact-actions">
-      <a class="btn btn-primary" href="#"><i class="fa-brands fa-google-play"></i> Android app</a>
-      <a class="btn btn-ghost" href="#"><i class="fa-brands fa-apple"></i> iOS app</a>
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label reveal"><span class="label-num">01</span><span class="label-line"></span>About</div>
+      <h2 class="section-title reveal">One place <em>for your APIs.</em></h2>
+      <p class="section-lead reveal">Engez brings services together so you can build without starting from zero.</p>
+    </div>
+    <div class="about-grid">
+      <aside class="dossier reveal">
+        <div class="dossier-inner">
+          <div class="dossier-top">
+            <span class="dossier-status"><i></i>Platform live</span>
+          </div>
+          <h3>Engez</h3>
+          <p class="dossier-role">API services platform</p>
+          <div class="dossier-meta">
+            <span><i class="fa-solid fa-layer-group"></i> 6 service categories</span>
+            <span><i class="fa-solid fa-plug"></i> 12 ready endpoints</span>
+            <span><i class="fa-solid fa-mobile-screen"></i> Web &amp; mobile app</span>
+            <span><i class="fa-solid fa-lock"></i> API key authentication</span>
+          </div>
+          <p class="dossier-quote">“Connect a feature to your product with a standard web request.”</p>
+          <p class="signature">Engez</p>
+        </div>
+      </aside>
+      <div class="about-copy">
+        <p>Engez is a platform that gathers API services in one place, organised by category. Instead of building every feature from scratch, you can pick the service you need, copy its endpoint and connect it to your product with a standard web request.</p>
+        <p>Each category groups related endpoints: payments, messaging, maps, identity, AI tools and storage. Every endpoint is documented with its method, path and purpose so you can move from signup to first call quickly.</p>
+        <dl class="info-grid">
+          <div class="info-item"><dt>Categories</dt><dd>6</dd></div>
+          <div class="info-item"><dt>Endpoints</dt><dd>12 ready to use</dd></div>
+          <div class="info-item"><dt>Auth</dt><dd>API key (Bearer)</dd></div>
+          <div class="info-item"><dt>Access</dt><dd>Web &amp; mobile app</dd></div>
+        </dl>
+        <div class="stats-row">
+          <div class="stat"><strong>6</strong><span>Service categories</span></div>
+          <div class="stat"><strong>12</strong><span>Sample endpoints</span></div>
+          <div class="stat"><strong>2</strong><span>Ways to connect</span></div>
+          <div class="stat"><strong>24/7</strong><span>Platform availability</span></div>
+        </div>
+      </div>
     </div>
   </div>
-</div></section>
+</section>
 
-<section class="section" id="faq"><div class="container">
-  <div class="section-head">
-    <div class="section-label reveal"><span class="label-num">07</span><span class="label-line"></span>FAQ</div>
-    <h2 class="section-title reveal">Common <em>questions.</em></h2>
-    <p class="section-lead reveal">Quick answers before you start.</p>
+<!-- API CATEGORIES -->
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label reveal"><span class="label-num">02</span><span class="label-line"></span>API categories</div>
+      <h2 class="section-title reveal">Services <em>by category.</em></h2>
+      <p class="section-lead reveal">Choose a category to see its endpoints.</p>
+    </div>
+    <div class="services-grid" id="cats"></div>
   </div>
-  <details class="reveal"><summary><i class="fa-solid fa-circle-question"></i>What is Engez?</summary><p>A platform that offers API services and endpoints organised by category.</p></details>
-  <details class="reveal"><summary><i class="fa-solid fa-key"></i>How do I authenticate?</summary><p>Send your API key in the Authorization header of each request.</p></details>
-  <details class="reveal"><summary><i class="fa-solid fa-mobile-screen"></i>Is there an app?</summary><p>Yes. Engez also comes as an app, so you can follow your services from your phone.</p></details>
-</div></section>
+</section>
 
-<section class="section" id="contact"><div class="container">
-  <div class="contact-panel reveal">
-    <h2>Need a new <em>endpoint?</em></h2>
-    <p>Tell us what your product needs.</p>
-    <div class="contact-actions"><a class="btn btn-primary" href="mailto:hello@engez.example"><i class="fa-regular fa-envelope"></i> Email us</a></div>
+<!-- HOW IT WORKS -->
+<section class="section how" id="how">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label reveal"><span class="label-num">03</span><span class="label-line"></span>How it works</div>
+      <h2 class="section-title reveal">From signup <em>to first call.</em></h2>
+      <p class="section-lead reveal">Four steps in order.</p>
+    </div>
+    <div class="steps-list">
+      <div class="step-row reveal">
+        <span class="step-index">01</span>
+        <span class="step-icon"><i class="fa-solid fa-user-plus"></i></span>
+        <div class="step-content"><h3>Create an account</h3><p>Sign up to get your own workspace.</p></div>
+      </div>
+      <div class="step-row reveal">
+        <span class="step-index">02</span>
+        <span class="step-icon"><i class="fa-solid fa-key"></i></span>
+        <div class="step-content"><h3>Get your API key</h3><p>The key identifies your requests. Keep it private.</p></div>
+      </div>
+      <div class="step-row reveal">
+        <span class="step-index">03</span>
+        <span class="step-icon"><i class="fa-solid fa-list"></i></span>
+        <div class="step-content"><h3>Choose an endpoint</h3><p>Open a category and copy the address.</p></div>
+      </div>
+      <div class="step-row reveal">
+        <span class="step-index">04</span>
+        <span class="step-icon"><i class="fa-solid fa-rocket"></i></span>
+        <div class="step-content"><h3>Send your request</h3><p>Add it to your code and read the response.</p></div>
+      </div>
+    </div>
   </div>
-</div></section>
+</section>
+
+<!-- USE CASES -->
+<section class="section uses" id="uses">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label reveal"><span class="label-num">04</span><span class="label-line"></span>Use cases</div>
+      <h2 class="section-title reveal">Built for <em>what you make.</em></h2>
+      <p class="section-lead reveal">A few examples of what you can connect.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service-card reveal" style="cursor:default">
+        <div class="service-top"><span class="service-icon"><i class="fa-solid fa-cart-shopping"></i></span></div>
+        <h3>Online stores</h3>
+        <p>Take payments and message customers about orders.</p>
+      </article>
+      <article class="service-card reveal" style="cursor:default">
+        <div class="service-top"><span class="service-icon"><i class="fa-solid fa-truck-fast"></i></span></div>
+        <h3>Delivery apps</h3>
+        <p>Locate addresses and plan routes.</p>
+      </article>
+      <article class="service-card reveal" style="cursor:default">
+        <div class="service-top"><span class="service-icon"><i class="fa-solid fa-graduation-cap"></i></span></div>
+        <h3>Learning platforms</h3>
+        <p>Sign students in and store course files.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ENDPOINTS -->
+<section class="section endpoints" id="endpoints">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label reveal"><span class="label-num">05</span><span class="label-line"></span>Endpoints</div>
+      <h2 class="section-title reveal">Ready <em>to connect.</em></h2>
+      <p class="section-lead reveal">Sample endpoints. Replace them with your real ones.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div id="list" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- QUICK START -->
+<section class="section quickstart" id="start">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label reveal"><span class="label-num">06</span><span class="label-line"></span>Quick start</div>
+      <h2 class="section-title reveal">Your first <em>request.</em></h2>
+      <p class="section-lead reveal">not endpoints now.!!</p>
+    </div>
+    <pre class="reveal"><code id="code">coming soon !!"</code></pre>
+    <button class="btn btn-primary" id="copyCode"><i class="fa-regular fa-copy"></i> Copy code</button>
+  </div>
+</section>
+
+<!-- MOBILE APP -->
+<section class="section app" id="app">
+  <div class="container">
+    <div class="contact-panel reveal">
+      <h2>Engez <em>in your pocket.</em></h2>
+      <p>Browse categories and follow your API usage from the mobile app.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="#"><i class="fa-brands fa-google-play"></i> Android app</a>
+        <a class="btn btn-ghost" href="#"><i class="fa-brands fa-apple"></i> iOS app</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label reveal"><span class="label-num">07</span><span class="label-line"></span>FAQ</div>
+      <h2 class="section-title reveal">Common <em>questions.</em></h2>
+      <p class="section-lead reveal">Quick answers before you start.</p>
+    </div>
+    <details class="reveal">
+      <summary><i class="fa-solid fa-circle-question"></i>What is Engez?</summary>
+      <p>A platform that offers API services and endpoints organised by category.</p>
+    </details>
+    <details class="reveal">
+      <summary><i class="fa-solid fa-key"></i>How do I authenticate?</summary>
+      <p>Send your API key in the Authorization header of each request.</p>
+    </details>
+    <details class="reveal">
+      <summary><i class="fa-solid fa-mobile-screen"></i>Is there an app?</summary>
+      <p>Yes. Engez also comes as an app, so you can follow your services from your phone.</p>
+    </details>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="contact-panel reveal">
+      <h2>Need a new <em>endpoint?</em></h2>
+      <p>Tell us what your product needs.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:uncle.shawaza@gamil.com"><i class="fa-regular fa-envelope"></i> Email us</a>
+      </div>
+      <div class="social-row" style="margin-top:44px">
+        <a class="social-link" href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a class="social-link" href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+        <a class="social-link" href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a class="social-link" href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer class="site-footer"><div class="container">
-  <div class="footer-grid">
-    <div class="footer-brand"><a class="brand" href="#home"><span class="brand-text">Engez</span></a><p>API services and endpoints organised by category, for the web and the app.</p></div>
-    <div class="footer-col"><h4>Navigate</h4><a href="#about">About</a><a href="#services">Categories</a><a href="#endpoints">Endpoints</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
-    <div class="footer-col"><h4>Elsewhere</h4><a href="#">GitHub</a><a href="#">X (Twitter)</a><a href="#">LinkedIn</a><a href="#">Telegram</a></div>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#home"><span class="brand-text">Engez</span></a>
+        <p>API services and endpoints organised by category, for the web and the app.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="#about">About</a>
+        <a href="#services">Categories</a>
+        <a href="#how">How it works</a>
+        <a href="#endpoints">Endpoints</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="#">GitHub</a>
+        <a href="#">YouTube</a>
+        <a href="#">WhatsApp</a>
+        <a href="#">Telegram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2027 Engez. All rights reserved.</span>
+      <span>@ Uncle_Shawaza.</span>
+    </div>
   </div>
-  <div class="footer-bottom"><span>© 2027 Engez. All rights reserved.</span><span>Built with HTML, CSS and JavaScript.</span></div>
-</div></footer>
+</footer>
 
 <button class="back-to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 <div class="toast" id="toast" role="status"></div>
-<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" autoplay loop></audio>
 
 <script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
-/* ===== Categories ===== */
-const cats=[
-  ['Payments','fa-credit-card','Charge, refund and track payments.',[
-    ['POST','/v1/payments','Create a payment'],
-    ['GET','/v1/payments/{id}','Payment status']
-  ]],
-  ['Messaging','fa-comment-dots','Send SMS, email and notifications.',[
-    ['POST','/v1/messages/sms','Send an SMS'],
-    ['POST','/v1/messages/email','Send an email']
-  ]],
-  ['Maps','fa-location-dot','Turn addresses into coordinates and routes.',[
-    ['GET','/v1/maps/geocode','Find coordinates'],
-    ['GET','/v1/maps/route','Get a route']
-  ]],
-  ['Identity','fa-shield-halved','Sign users in and verify them.',[
-    ['POST','/v1/auth/login','Sign in'],
-    ['POST','/v1/auth/verify','Verify a code']
-  ]],
-  ['AI tools','fa-wand-magic-sparkles','Summarise and translate text.',[
-    ['POST','/v1/ai/summarize','Summarise text'],
-    ['POST','/v1/ai/translate','Translate text']
-  ]],
-  ['Storage','fa-cloud-arrow-up','Upload and serve your files.',[
-    ['POST','/v1/files','Upload a file'],
-    ['GET','/v1/files/{id}','Download a file']
-  ]]
+/* Data */
+const cats = [
+  ['Payments','fa-credit-card','Charge, refund and track payments.',[['POST','/v1/payments','Create a payment'],['GET','/v1/payments/{id}','Payment status']]],
+  ['Messaging','fa-comment-dots','Send SMS, email and notifications.',[['POST','/v1/messages/sms','Send an SMS'],['POST','/v1/messages/email','Send an email']]],
+  ['Maps','fa-location-dot','Turn addresses into coordinates and routes.',[['GET','/v1/maps/geocode','Find coordinates'],['GET','/v1/maps/route','Get a route']]],
+  ['Identity','fa-shield-halved','Sign users in and verify them.',[['POST','/v1/auth/login','Sign in'],['POST','/v1/auth/verify','Verify a code']]],
+  ['AI tools','fa-wand-magic-sparkles','Summarise and translate text.',[['POST','/v1/ai/summarize','Summarise text'],['POST','/v1/ai/translate','Translate text']]],
+  ['Storage','fa-cloud-arrow-up','Upload and serve your files.',[['POST','/v1/files','Upload a file'],['GET','/v1/files/{id}','Download a file']]]
 ];
 
-$('#cats').innerHTML=cats.map((c,i)=>
+$('#cats').innerHTML = cats.map((c,i) =>
   `<button class="service-card reveal" data-cat="${i}">
-     <div class="service-top"><span class="service-icon"><i class="fa-solid ${c[1]}"></i></span></div>
-     <h3>${c[0]}</h3><p>${c[2]}</p>
-   </button>`).join('');
+    <div class="service-top"><span class="service-icon"><i class="fa-solid ${c[1]}"></i></span></div>
+    <h3>${c[0]}</h3><p>${c[2]}</p>
+  </button>`
+).join('');
 
-$('#filters').innerHTML=cats.map((c,i)=>
-  `<button class="btn" data-f="${i}">${c[0]}</button>`).join('');
+$('#filters').innerHTML = cats.map((c,i) =>
+  `<button class="btn" data-f="${i}">${c[0]}</button>`
+).join('');
 
 function show(i){
-  $('#list').innerHTML=cats[i][3].map(e=>
+  $('#list').innerHTML = cats[i][3].map(e =>
     `<div class="ep">
-       <b>${e[0]}</b>
-       <code>${e[1]}</code>
-       <span>${e[2]}</span>
-       <button class="btn" data-copy="${e[1]}" aria-label="Copy ${e[1]}"><i class="fa-regular fa-copy"></i></button>
-     </div>`).join('');
-  $$('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==i));
+      <b>${e[0]}</b>
+      <code>${e[1]}</code>
+      <span>${e[2]}</span>
+      <button class="btn" data-copy="${e[1]}" aria-label="Copy ${e[1]}"><i class="fa-regular fa-copy"></i></button>
+    </div>`
+  ).join('');
+  $$('[data-f]').forEach(b => b.classList.toggle('on', b.dataset.f == i));
 }
 show(0);
 
+/* Toast + copy */
 let timer;
-function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('show'),2000)}
-const copy=t=>navigator.clipboard.writeText(t).then(()=>toast('Copied'),()=>toast('Copy failed. Select the text instead.'));
+function toast(t){
+  $('#toast').textContent = t;
+  $('#toast').classList.add('show');
+  clearTimeout(timer);
+  timer = setTimeout(() => $('#toast').classList.remove('show'), 2000);
+}
+const copy = t => navigator.clipboard.writeText(t).then(() => toast('Copied'), () => toast('Copy failed. Select the text instead.'));
 
-/* ===== Menu ===== */
-const menu=on=>{
-  $('#menu').classList.toggle('open',on);
-  $('#menuBtn').classList.toggle('open',on);
-  $('#menuBtn').setAttribute('aria-expanded',on);
-  document.body.classList.toggle('menu-open',on);
+/* Menu */
+const menu = on => {
+  $('#menu').classList.toggle('open', on);
+  $('#menuBtn').classList.toggle('open', on);
+  $('#menuBtn').setAttribute('aria-expanded', on);
+  document.body.classList.toggle('menu-open', on);
 };
 
-/* ===== Theme ===== */
+/* Theme */
 function setTheme(m){
-  document.documentElement.dataset.mood=m;
-  $('#theme i').className='fa-solid '+(m==='ivory'?'fa-moon':'fa-sun');
-  try{localStorage.setItem('engez-theme',m)}catch(e){}
+  document.documentElement.dataset.mood = m;
+  $('#theme i').className = 'fa-solid ' + (m === 'ivory' ? 'fa-moon' : 'fa-sun');
+  try{ localStorage.setItem('engez-theme', m); }catch(e){}
 }
-let saved='noir';try{saved=localStorage.getItem('engez-theme')||'noir'}catch(e){}
+let saved = 'noir';
+try{ saved = localStorage.getItem('engez-theme') || 'noir'; }catch(e){}
 setTheme(saved);
 
-/* ===== Music ===== */
-const music=$('#music');music.volume=.3;
-const events=['pointerup','keydown','touchend'];
-const unlock=()=>play();
-const stop=()=>events.forEach(n=>removeEventListener(n,unlock));
-const play=()=>music.play().then(stop).catch(()=>{});
-events.forEach(n=>addEventListener(n,unlock));play();
-
-/* ===== Interactions ===== */
-addEventListener('click',e=>{
-  const t=e.target.closest('button,a');if(!t)return;
-  if(t.id==='theme')setTheme(document.documentElement.dataset.mood==='ivory'?'noir':'ivory');
-  if(t.id==='menuBtn')menu(!$('#menu').classList.contains('open'));
-  if(t.id==='toTop')scrollTo({top:0,behavior:'smooth'});
-  if(t.dataset.cat){show(t.dataset.cat);$('#endpoints').scrollIntoView()}
-  if(t.dataset.f)show(t.dataset.f);
-  if(t.dataset.copy)copy(t.dataset.copy);
-  if(t.id==='copyCode')copy($('#code').textContent);
-  if(t.matches('#menu a'))menu(false);
+/* Global click delegation */
+addEventListener('click', e => {
+  const t = e.target.closest('button,a');
+  if(!t) return;
+  if(t.id === 'theme') setTheme(document.documentElement.dataset.mood === 'ivory' ? 'noir' : 'ivory');
+  if(t.id === 'menuBtn') menu(!$('#menu').classList.contains('open'));
+  if(t.id === 'toTop') scrollTo({top:0, behavior:'smooth'});
+  if(t.dataset.cat){ show(t.dataset.cat); $('#endpoints').scrollIntoView(); }
+  if(t.dataset.f) show(t.dataset.f);
+  if(t.dataset.copy) copy(t.dataset.copy);
+  if(t.id === 'copyCode') copy($('#code').textContent);
+  if(t.matches('#menu a')) menu(false);
 });
 
-addEventListener('pointerdown',e=>{
-  const t=e.target.closest('.btn,.wave,.mood-toggle,.nav-toggle');if(!t)return;
-  t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');
+/* Pop effect on buttons */
+addEventListener('pointerdown', e => {
+  const t = e.target.closest('.btn,.wave,.mood-toggle,.nav-toggle');
+  if(!t) return;
+  t.classList.remove('pop');
+  void t.offsetWidth;
+  t.classList.add('pop');
 });
 
-addEventListener('keydown',e=>e.key==='Escape'&&menu(false));
+addEventListener('keydown', e => e.key === 'Escape' && menu(false));
 
-/* ===== Hero hover effect ===== */
-const photo=$('#photo'),word=$('#word');
+/* Hero image & word hover effect */
+const photo = $('#photo'), word = $('#word');
 function move(e){
   for(const [el,x,y] of [[photo,'--x','--y'],[word,'--tx','--ty']]){
-    const b=el.getBoundingClientRect();
-    el.style.setProperty(x,e.clientX-b.left+'px');
-    el.style.setProperty(y,e.clientY-b.top+'px');
+    const b = el.getBoundingClientRect();
+    el.style.setProperty(x, e.clientX - b.left + 'px');
+    el.style.setProperty(y, e.clientY - b.top + 'px');
   }
 }
-photo.addEventListener('pointermove',move);
-photo.addEventListener('pointerenter',()=>photo.style.setProperty('--r','150px'));
-photo.addEventListener('pointerleave',()=>photo.style.setProperty('--r','0px'));
+photo.addEventListener('pointermove', move);
+photo.addEventListener('pointerenter', () => photo.style.setProperty('--r','150px'));
+photo.addEventListener('pointerleave', () => photo.style.setProperty('--r','0px'));
 
-addEventListener('scroll',()=>{
-  $('#header').classList.toggle('scrolled',scrollY>30);
-  $('#toTop').classList.toggle('show',scrollY>640);
-},{passive:true});
+/* Header scroll + back to top */
+addEventListener('scroll', () => {
+  $('#header').classList.toggle('scrolled', scrollY > 30);
+  $('#toTop').classList.toggle('show', scrollY > 640);
+}, {passive:true});
 
-const io=new IntersectionObserver(es=>es.forEach(x=>{
-  if(x.isIntersecting){x.target.classList.add('in-view');io.unobserve(x.target)}
-}),{threshold:.1});
-$$('.reveal').forEach(el=>io.observe(el));
+/* Reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(x => {
+  if(x.isIntersecting){ x.target.classList.add('in-view'); io.unobserve(x.target); }
+}), {threshold:.1});
+$$('.reveal').forEach(el => io.observe(el));
+
+/* Mark loaded */
+addEventListener('load', () => document.body.classList.add('loaded'));
 </script>
 </body>
 </html>
